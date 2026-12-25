@@ -6,9 +6,12 @@ set "PATH=C:\Program Files (x86)\Microsoft Visual Studio\Installer;%PATH%"
 for /f "usebackq delims=" %%i in (`vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
 if not defined VSROOT (echo Visual Studio with the C++ tools is needed & exit /b 1)
 call "%VSROOT%\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
+rem Use the private toolchain folder when there is one, otherwise the installed Rust.
+if not exist "%BEACON_TOOLS%\cargo" goto tools_ready
 set "RUSTUP_HOME=%BEACON_TOOLS%\rustup"
 set "CARGO_HOME=%BEACON_TOOLS%\cargo"
-set "PATH=%CARGO_HOME%\bin;%PATH%"
+set "PATH=%BEACON_TOOLS%\cargo\bin;%PATH%"
+:tools_ready
 set "RUSTFLAGS=-C target-feature=+crt-static"
 cd /d "%~dp0.."
 if "%~1"=="" goto release

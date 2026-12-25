@@ -2,6 +2,14 @@
 
 A small file explorer for Windows 10 and 11 that shares folders on your home or office network and shows you what is shared.
 
+> **Early version.** Turning sharing on and off, the guest account, the firewall change and auto-off have not yet been tested on a real PC. Try it on a test folder first. There is no ready-made download yet: build it from the code.
+
+![Browsing folders, with shared ones marked](docs/browse.png)
+
+![Sharing a folder](docs/share.png)
+
+The pictures show sample data.
+
 ## What it does
 
 - Browse your drives and folders: open, copy, cut, paste, rename, new folder, delete.
@@ -38,6 +46,11 @@ Your files are not touched. Shares you made without Beacon stay as they are. You
 
 ## For developers
 
+- You need [Rust](https://rustup.rs) (MSVC toolchain), Visual Studio with the C++ tools, and Python 3 for the check script.
 - Build: `scripts\build.cmd` makes `dist\Beacon.exe`.
 - Test: `py -3 scripts/check.py`. One folder-permission test is manual: add `-- --ignored`.
 - Look at the interface in a browser: open `features/beacon/mock.html?screen=browse` (sample data only).
+
+## License
+
+[MIT](LICENSE). Free to use, change and share. It comes with no warranty.
